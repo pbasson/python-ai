@@ -1,5 +1,7 @@
 import torch
 
+DATA_A = [1.0, 2.0, 3.0]
+DATA_B = [4.0, 5.0, 6.0]
 
 def addition(x, y):
     return x + y
@@ -14,8 +16,8 @@ def print_export(x: torch.tensor ):
 
 def main() -> None:
     # Create two tensors
-    a = torch.tensor([1.0, 2.0, 3.0])
-    b = torch.tensor([4.0, 5.0, 6.0])
+    a = torch.tensor(DATA_A)
+    b = torch.tensor(DATA_B)
 
     # Perform calculations
     addition_result = addition(a, b)
@@ -26,6 +28,7 @@ def main() -> None:
 
     # Examine tensor properties
     print_export(a)
+    print_export(b)
 
 
 if __name__ == "__main__":

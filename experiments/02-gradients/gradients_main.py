@@ -1,5 +1,6 @@
 
 import torch
+import warnings
 
 START, END, TARGET = 3.0, 2.0, 12.0
 
@@ -26,7 +27,13 @@ def main() -> None:
     loss = calculate_loss(prediction, target)
 
     # Calculate gradients of the loss
-    loss.backward()
+    with warnings.catch_warnings():
+        warnings.filterwarnings(
+            "ignore",
+            message=r"CUDA initialization:.*Error 804:",
+            category=UserWarning,
+        )
+        loss.backward()
 
     print_export(prediction, loss, w)
 
