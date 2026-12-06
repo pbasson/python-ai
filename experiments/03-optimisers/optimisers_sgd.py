@@ -1,7 +1,14 @@
 import torch
+import warnings
 
 EPOCHS, TRAINABLE, LEARNING = 20, 2.0, 0.01
 START, TARGET = 3.0, 12.0
+
+def multiplication(x, y):
+    return x * y
+
+def calculate_loss(prediction, target):
+    return (prediction - target) ** 2
 
 def training( x: torch.Tensor, y: torch.Tensor, w: torch.nn.Parameter):
     optimizer = torch.optim.SGD([w], lr=LEARNING)
@@ -11,13 +18,21 @@ def training( x: torch.Tensor, y: torch.Tensor, w: torch.nn.Parameter):
         optimizer.zero_grad()
 
         # 2. Forward pass
-        prediction = w * x
+        # prediction = w * x
+        prediction = multiplication(w, x)
 
         # 3. Calculate loss
-        loss = (prediction - y) ** 2
+        loss = calculate_loss(prediction, y) 
 
         # 4. Calculate gradients
-        loss.backward()
+        with warnings.catch_warnings():
+            warnings.filterwarnings(
+                "ignore",
+                message=r"CUDA initialization:.*Error 804:",
+                category=UserWarning,
+            )
+            loss.backward()
+
 
         # 5. Update weight
         optimizer.step()

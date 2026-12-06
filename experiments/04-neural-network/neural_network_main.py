@@ -1,23 +1,19 @@
 
 import torch
+import warnings
 
 EPOCHS, LEARNING, SEED = 500, 0.05, 42
 
 START = [[1.0], [2.0], [3.0], [4.0], [5.0]]
 END = [[4.0], [8.0], [12.0], [16.0], [20.0]]
 
-#TEST_INPUT = [10.0]
 TEST_INPUT = [[6.0], [7.0], [10.0], [100.0], [1250.0]]
 
 class NeuralNetwork(torch.nn.Module):
     def __init__(self):
         super().__init__()
 
-        self.network = torch.nn.Sequential(
-            torch.nn.Linear(1, 4),
-            torch.nn.ReLU(),
-            torch.nn.Linear(4, 1)
-        )
+        self.network = torch.nn.Sequential(torch.nn.Linear(1, 4), torch.nn.ReLU(), torch.nn.Linear(4, 1))
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.network(x)
@@ -37,7 +33,13 @@ def training(x: torch.Tensor, y: torch.Tensor, model: NeuralNetwork) -> None:
         loss = torch.nn.functional.mse_loss(prediction, y)
 
         # Backpropagation
-        loss.backward()
+        with warnings.catch_warnings():
+            warnings.filterwarnings(
+                "ignore",
+                message=r"CUDA initialization:.*Error 804:",
+                category=UserWarning,
+            )
+            loss.backward()
 
         # Update weights
         optimizer.step()
@@ -62,12 +64,7 @@ def print_export(x: torch.Tensor, model: NeuralNetwork) -> None:
         predicted = prediction.item()
         error = abs(expected - predicted)
 
-        print(
-            f"{actual:10.2f} "
-            f"{expected:12.2f} "
-            f"{predicted:12.4f} "
-            f"{error:12.4f}"
-        )
+        print( f"{actual:10.2f} " f"{expected:12.2f} " f"{predicted:12.4f} " f"{error:12.4f}" )
 
 
 def main() -> None:
