@@ -28,12 +28,9 @@ def main() -> None:
 
     # Calculate gradients of the loss
     with warnings.catch_warnings():
-        warnings.filterwarnings(
-            "ignore",
-            message=r"CUDA initialization:.*Error 804:",
-            category=UserWarning,
-        )
+        warnings.filterwarnings("ignore", message=r"CUDA initialization:.*Error 804:", category=UserWarning, )
         loss.backward()
+
 
     print_export(prediction, loss, w)
 

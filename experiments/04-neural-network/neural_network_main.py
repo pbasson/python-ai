@@ -34,11 +34,7 @@ def training(x: torch.Tensor, y: torch.Tensor, model: NeuralNetwork) -> None:
 
         # Backpropagation
         with warnings.catch_warnings():
-            warnings.filterwarnings(
-                "ignore",
-                message=r"CUDA initialization:.*Error 804:",
-                category=UserWarning,
-            )
+            warnings.filterwarnings("ignore", message=r"CUDA initialization:.*Error 804:", category=UserWarning, )
             loss.backward()
 
         # Update weights
@@ -69,15 +65,13 @@ def print_export(x: torch.Tensor, model: NeuralNetwork) -> None:
 
 def main() -> None:
     torch.manual_seed(SEED)
-
     x = torch.tensor(START)
     y = torch.tensor(END)
 
     model = NeuralNetwork()
 
     training(x, y, model)
-    test_x = torch.tensor(TEST_INPUT)
-    print_export(test_x, model)
+    print_export(torch.tensor(TEST_INPUT), model)
 
 
 if __name__ == "__main__":
